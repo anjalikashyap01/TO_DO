@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="style.css" rel="stylesheet"><title>To Do</title>
+</head>
+
+<body>
+    <!-- cde addeso -->
+     <div class="robot">
+
+    <div class="robot-head">
+
+        <div class="eye"></div>
+        <div class="eye"></div>
+
+    </div>
+    
+
+    <div class="robot-body"></div>
+    <p class="robot-msg">Let's finish today's tasks!</p>
+
+</div>
+
+<h2>Today's Assignments</h2>
+<div class="image-container">
+<img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b" alt="study planning">
+</div>
+
+<input type="text" id="subject" placeholder="Enter Subject">
+<br><br>
+
+<input type="text" id="task" placeholder="Enter Task">
+<br><br>
+
+<button id="btn">Add Task</button>
+
+<div id="container"></div>
+
+<!-- //code -->
+<!-- <div class="image-container">
+<img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b" alt="study planning">
+</div> -->
+
+<script>
+
+const subjectInput = document.querySelector("#subject")
+const taskInput = document.querySelector("#task")
+const btn = document.querySelector("#btn")
+const container = document.querySelector("#container")
+
+btn.addEventListener("click", function(){
+
+    const subject = subjectInput.value.trim()//trim removes the extra spaces from the beginning and end of the string
+    const task = taskInput.value.trim()
+
+    if(subject === "" || task === "")
+    {
+        alert("Enter subject and task")
+        return
+    }
+
+    // check if subject block already exists
+    let subjectBlock = document.getElementById(subject)
+
+    if(!subjectBlock)
+    {
+        subjectBlock = document.createElement("div")
+        subjectBlock.id = subject
+
+        const heading = document.createElement("h3")
+        heading.innerText = subject
+
+        const ul = document.createElement("ul")
+
+        subjectBlock.append(heading)
+        subjectBlock.append(ul)
+
+        container.append(subjectBlock)
+    }
+
+    const ul = subjectBlock.querySelector("ul")
+
+    const li = document.createElement("li")
+    li.innerText = task
+
+    ul.append(li)
+
+    subjectInput.value = ""
+    taskInput.value = ""
+
+})
+
+
+// strike-through logic
+container.addEventListener("click", function(event){
+
+    if(event.target.tagName === "LI")
+    {
+        if(event.target.style.textDecoration === "line-through")
+        {
+            event.target.style.textDecoration = "none"
+        }
+        else
+        {
+            event.target.style.textDecoration = "line-through"
+        }
+    }
+
+})
+
+</script>
+
+</body>
+</html>
